@@ -1,0 +1,57 @@
+@font-face {
+  font-family: 'WFVisualSans';
+  src: url('./fonts/WFVisualSans-RegularText.woff2') format('woff2'),
+       url('./fonts/WFVisualSans-RegularText') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'WFVisualSans';
+  src: url('./fonts/WFVisualSans-Medium.woff2') format('woff2'),
+       url('./fonts/WFVisualSans-Medium') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'WFVisualSans';
+  src: url('./fonts/WFVisualSans-SemiBold.woff2') format('woff2'),
+       url('./fonts/WFVisualSans-SemiBold') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'WFVisualSans';
+  src: url('./fonts/WFVisualSans-SemiBoldText.woff2') format('woff2'),
+       url('./fonts/WFVisualSans-SemiBoldText') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'WFVisualSans', 'Segoe UI', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  color: #333;
+  background: #ffffff;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

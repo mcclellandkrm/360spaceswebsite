@@ -1,0 +1,184 @@
+.clientLogos {
+  background: #f8f9fa;
+  padding: 4rem 0;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 1rem;
+}
+
+.description {
+  font-size: 1.125rem;
+  color: #718096;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.logosContainer {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.logosTrack {
+  display: flex;
+  animation: scroll 30s linear infinite;
+  gap: 3rem;
+  align-items: center;
+}
+
+.logoItem {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  height: 80px;
+}
+
+.logoPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.logoPlaceholder:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.logoText {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4a5568;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.logoImage {
+  max-width: 140px;
+  max-height: 48px;
+  width: auto;
+  height: auto;
+  display: block;
+  filter: grayscale(100%);
+  opacity: 0.9;
+}
+
+.logoPlaceholder:hover .logoImage {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+  min-width: 120px;
+}
+
+.statNumber {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #667eea;
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statDivider {
+  width: 1px;
+  height: 40px;
+  background: #e2e8f0;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause animation on hover */
+.logosContainer:hover .logosTrack {
+  animation-play-state: paused;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .clientLogos {
+    padding: 3rem 0;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .description {
+    font-size: 1rem;
+  }
+  
+  .logoItem {
+    min-width: 150px;
+    height: 60px;
+  }
+  
+  .logoText {
+    font-size: 0.75rem;
+  }
+  
+  .stats {
+    gap: 1rem;
+  }
+  
+  .statNumber {
+    font-size: 2rem;
+  }
+  
+  .statDivider {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .statDivider {
+    display: block;
+    width: 40px;
+    height: 1px;
+  }
+}
