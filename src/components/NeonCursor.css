@@ -1,0 +1,32 @@
+/* NeonCursor.css */
+.custom-cursor, .cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  
+  .custom-cursor {
+    width: 4px;
+    height: 4px;
+    background-color: #ffffff;
+    border-radius: 20%;
+  }
+  
+  .cursor-follower {
+    width: 15px;
+    height: 15px;
+    border-radius: 40%;
+    border: 2px solid #667EEA; /* Neon color */
+    box-shadow: 0 0 5px #667EEA, 0 0 10px #162772, 0 0 15px #667EEA, 0 0 40px #5b6591;
+    transition: transform 0.2s ease-out; /* Add a smooth transition for size/shape changes on hover */
+  }
+  
+  /* Optional: Add hover effects on interactive elements */
+  a:hover ~ .cursor-follower,
+  button:hover ~ .cursor-follower {
+    transform: scale(1.5) translate(-50%, -50%);
+    background-color: #667EEA;
+    opacity: 0.5;
+  }

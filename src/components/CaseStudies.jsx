@@ -1,168 +1,93 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { motion } from 'framer-motion';
 import styles from './CaseStudies.module.css';
+import limavadyImg from '../images/casestudies-images/limavady-case.png';
+import bandqImg from '../images/casestudies-images/bandq.png';
+
+
+const caseStudies = [
+  {
+    id: 1,
+    businessName: 'Limavady High School',
+    projectType: 'Custom Virtual Tour',
+    highlights: [
+      'Increased user engagement by 40%',
+      'Implemented responsive design',
+      'Optimized load times by 50%'
+    ],
+    backgroundImage: limavadyImg
+  },
+  {
+    id: 2,
+    businessName: 'Kingfisher Group',
+    projectType: 'Custom Virtual Tour',
+    highlights: [
+      'Multi-store photography',
+      'Drone/Aerial imagery',
+      'Managerial internal'
+    ],
+    backgroundImage: bandqImg
+  },
+  {
+    id: 3,
+    businessName: 'RetailMax',
+    projectType: 'E-commerce Platform',
+    highlights: [
+      'Expanded online sales by 60%',
+      'Customized user dashboards',
+      'Enhanced security protocols'
+    ],
+    backgroundImage: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=800&fit=crop'
+  },
+  {
+    id: 4,
+    businessName: 'HealthFirst Clinic',
+    projectType: 'Data Analytics',
+    highlights: [
+      'Automated patient insights',
+      'Improved decision-making',
+      'Reduced operational costs by 30%'
+    ],
+    backgroundImage: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&h=800&fit=crop'
+  }
+];
 
 const CaseStudies = () => {
-  const [selectedCase, setSelectedCase] = useState(null);
-
-  const caseStudies = [
-    {
-      id: 1,
-      title: "Limavady High School Virtual Tour",
-      category: "Education",
-      subcategory: "School",
-      logo: "SOLA NOBILITA",
-      image: "/case-studies/limavady-school.jpg",
-      description: "Interactive virtual tour showcasing the school's facilities and sports areas",
-      features: [
-        "Aerial Sports 1",
-        "Aerial Sports 2", 
-        "Aerial Sports 3"
-      ],
-      activeFeature: "Aerial Sports 2"
-    },
-    {
-      id: 2,
-      title: "Violator Branding Project",
-      category: "Violator",
-      subcategory: "Branding",
-      logo: "VIOLATOR",
-      image: "/case-studies/violator-branding.jpg",
-      description: "Brand identity and visual design for sports facility management",
-      features: [
-        "Brand Guidelines",
-        "Visual Identity",
-        "Marketing Materials"
-      ],
-      activeFeature: "Visual Identity"
-    },
-    {
-      id: 3,
-      title: "Gardner Branding Initiative",
-      category: "Gardner",
-      subcategory: "Branding",
-      logo: "GARDNER",
-      image: "/case-studies/gardner-branding.jpg",
-      description: "Comprehensive branding solution for educational facility management",
-      features: [
-        "Logo Design",
-        "Brand Strategy",
-        "Implementation"
-      ],
-      activeFeature: "Brand Strategy"
-    },
-    {
-      id: 4,
-      title: "Corporate Office Virtual Tour",
-      category: "Corporate",
-      subcategory: "Office",
-      logo: "CORP",
-      image: "/case-studies/corporate-office.jpg",
-      description: "Professional virtual tour for corporate headquarters and meeting spaces",
-      features: [
-        "Meeting Rooms",
-        "Reception Areas",
-        "Work Spaces"
-      ],
-      activeFeature: "Meeting Rooms"
-    }
-  ];
-
-  const openCaseStudy = (caseStudy) => {
-    setSelectedCase(caseStudy);
-  };
-
-  const closeCaseStudy = () => {
-    setSelectedCase(null);
-  };
-
   return (
-    <section className={styles.caseStudies}>
+    <section className={styles.caseStudiesAlt}>
       <div className="container">
-        <div className={styles.header}>
-          <h2 className={styles.title}>Case Studies</h2>
-          <p className={styles.subtitle}>
-            Explore our portfolio of successful virtual tour implementations across various industries
-          </p>
+        <div className={styles.headerAlt}>
+          <h2 className={styles.titleAlt}>Case Studies</h2>
+          <p className={styles.subtitleAlt}>Explore our successful projects and their impact.</p>
         </div>
-
-        <div className={styles.caseGrid}>
-          {caseStudies.map((caseStudy) => (
-            <div 
-              key={caseStudy.id} 
-              className={styles.caseCard}
-              onClick={() => openCaseStudy(caseStudy)}
+        <div className={styles.gridAlt}>
+          {caseStudies.map((study) => (
+            <motion.div
+              key={study.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: study.id * 0.05 }}
+              className={styles.cardAlt}
+              style={{ backgroundImage: `url(${study.backgroundImage})` }}
             >
-              <div className={styles.cardHeader}>
-                <div className={styles.cardLogo}>
-                  <span>{caseStudy.logo}</span>
-                </div>
-                <h3 className={styles.cardTitle}>{caseStudy.title}</h3>
-              </div>
-
-              <div className={styles.cardContent}>
-                <div className={styles.sidebar}>
-                  <div className={styles.sidebarHeader}>Main Menu</div>
-                  <ul className={styles.sidebarMenu}>
-                    {caseStudy.features.map((feature, index) => (
-                      <li 
-                        key={index}
-                        className={`${styles.menuItem} ${
-                          feature === caseStudy.activeFeature ? styles.active : ''
-                        }`}
-                      >
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className={styles.sidebarIcons}>
-                    <div className={styles.icon}>👤</div>
-                    <div className={styles.icon}>📍</div>
-                    <div className={styles.icon}>⚙️</div>
-                  </div>
-                </div>
-
-                <div className={styles.mainContent}>
-                  <div className={styles.contentImage}>
-                    <div className={styles.imagePlaceholder}>
-                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                        <circle cx="8.5" cy="8.5" r="1.5"/>
-                        <polyline points="21,15 16,10 5,21"/>
-                      </svg>
-                      <p>Virtual Tour Preview</p>
-                    </div>
-                    <div className={styles.menuToggle}>☰</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.cardOverlay}>
-                <div className={styles.overlayCategory}>
-                  <div className={styles.categoryMain}>{caseStudy.category}</div>
-                  <div className={styles.categorySub}>{caseStudy.subcategory}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {selectedCase && (
-          <div className={styles.modal} onClick={closeCaseStudy}>
-            <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-              <button className={styles.closeButton} onClick={closeCaseStudy}>×</button>
-              <h3 className={styles.modalTitle}>{selectedCase.title}</h3>
-              <p className={styles.modalDescription}>{selectedCase.description}</p>
-              <div className={styles.modalFeatures}>
-                <h4>Features:</h4>
-                <ul>
-                  {selectedCase.features.map((feature, index) => (
-                    <li key={index}>{feature}</li>
+              <div className={styles.overlayAlt} />
+              <div className={styles.contentAlt}>
+                <h3 className={styles.businessAlt}>{study.businessName}</h3>
+                <p className={styles.projectAlt}>{study.projectType}</p>
+                <ul className={styles.highlightsAlt}>
+                  {study.highlights.map((h, i) => (
+                    <li key={i} className={styles.highlightItemAlt}>
+                      <span className={styles.bulletAlt}>•</span>
+                      {h}
+                    </li>
                   ))}
                 </ul>
+                <button className={styles.buttonAlt}>View Case Study</button>
               </div>
-            </div>
-          </div>
-        )}
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

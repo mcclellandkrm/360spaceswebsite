@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './AboutSection.module.css';
+import MonthlyChart from './MonthlyChart';
 
 const AboutSection = () => {
   return (
@@ -21,29 +22,22 @@ const AboutSection = () => {
             </div>
             <div className={styles.stats}>
               <div className={styles.stat}>
-                <div className={styles.statNumber}>500+</div>
-                <div className={styles.statLabel}>Projects Completed</div>
+                <div className={styles.statNumber}>200+</div>
+                <div className={styles.statLabel}>Spaces Transformed</div>
               </div>
               <div className={styles.stat}>
                 <div className={styles.statNumber}>50+</div>
-                <div className={styles.statLabel}>Happy Clients</div>
+                <div className={styles.statLabel}>Industry Leaders</div>
               </div>
               <div className={styles.stat}>
-                <div className={styles.statNumber}>5+</div>
-                <div className={styles.statLabel}>Years Experience</div>
+                <div className={styles.statNumber}>12</div>
+                <div className={styles.statLabel}>Industry Sectorse</div>
               </div>
             </div>
           </div>
           <div className={styles.imageContent}>
             <div className={styles.imagePlaceholder}>
-              <div className={styles.placeholderText}>
-                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                  <circle cx="8.5" cy="8.5" r="1.5"/>
-                  <polyline points="21,15 16,10 5,21"/>
-                </svg>
-                <p>360° Experience Preview</p>
-              </div>
+              <MonthlyChart />
             </div>
           </div>
         </div>
